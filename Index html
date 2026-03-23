@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Happy 18th Birthday 🎂</title>
+
+    <style>
+        body {
+            text-align: center;
+            background: pink;
+            font-family: Arial;
+            color: white;
+            overflow: hidden;
+        }
+
+        h1 {
+            margin-top: 50px;
+        }
+
+        button {
+            padding: 12px 22px;
+            font-size: 18px;
+            border: none;
+            border-radius: 10px;
+            background: white;
+            color: hotpink;
+            cursor: pointer;
+        }
+
+        #cakeSection {
+            display: none;
+            margin-top: 30px;
+        }
+
+        /* 🎆 Firework */
+        .firework {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: yellow;
+            border-radius: 50%;
+            animation: explode 1s ease-out forwards;
+        }
+
+        @keyframes explode {
+            0% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(6); opacity: 0; }
+        }
+
+        /* 💖 Hearts */
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            animation: floatUp 4s linear;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0); opacity: 1; }
+            100% { transform: translateY(-600px); opacity: 0; }
+        }
+
+        /* 🎂 Popup */
+        #popup {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            color: hotpink;
+            padding: 20px;
+            border-radius: 15px;
+            width: 80%;
+            max-width: 300px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.3);
+            z-index: 1000;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>🎉 Happy 18th Birthday 🎉</h1>
+    <h2>Dear Shraddha 💖</h2>
+
+    <p>
+        Happy 18th birthday Shraddha 😁🌷✨<br><br>
+        May your life be filled with happiness and love 💝✨<br><br>
+        And most important be happy 😁 don't be sad over small things 💖<br><br>
+        I can't wish you on chat 😶 (I am sorry)
+    </p>
+
+    <button onclick="showCake()">🎁 Click for Surprise</button>
+
+    <div id="cakeSection">
+        <h2>🎂</h2>
+        <p id="candles">🕯️🕯️🕯️🕯️🕯️🕯️🕯️🕯️🕯️🕯️🕯️🕯️🕯️🕯️🕯️🕯️🕯️🕯️</p>
+        <button onclick="blowCandles()">💨 Blow Candles</button>
+    </div>
+
+    <!-- 🎶 Your Song -->
+    <audio id="music" src="song.mp3"></audio>
+
+    <!-- 🎂 Popup -->
+    <div id="popup">
+        <h2>🎂 Happy Birthday Shraddha 🎂</h2>
+        <p>Enjoy your special day 💖</p>
+    </div>
+
+    <script>
+        function showCake() {
+            document.getElementById("cakeSection").style.display = "block";
+
+            let music = document.getElementById("music");
+            music.play().catch(() => {
+                alert("Tap again to play music 🎶");
+            });
+        }
+
+        function blowCandles() {
+            document.getElementById("candles").innerHTML = "💨 Candles Blown! 🎉";
+
+            // 🎆 Fireworks
+            for (let i = 0; i < 15; i++) {
+                let fw = document.createElement("div");
+                fw.className = "firework";
+                fw.style.left = Math.random() * window.innerWidth + "px";
+                fw.style.top = Math.random() * window.innerHeight + "px";
+
+                document.body.appendChild(fw);
+                setTimeout(() => fw.remove(), 1000);
+            }
+
+            // 💖 Hearts
+            setInterval(() => {
+                let heart = document.createElement("div");
+                heart.className = "heart";
+                heart.innerHTML = "💖";
+                heart.style.left = Math.random() * window.innerWidth + "px";
+                heart.style.bottom = "0px";
+
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 4000);
+            }, 400);
+
+            // 🎂 Show popup
+            document.getElementById("popup").style.display = "block";
+        }
+    </script>
+
+</body>
+</html>
